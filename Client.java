@@ -43,10 +43,22 @@ class Client{
         public void getTelemetry(){
         for (Date key: TelemetryDB.keySet()){
             TelemetryDataObject obj = TelemetryDB.get(key);
-
             System.out.println(key + ": " + obj);
+            }
         }
-    }
+
+        public void getAlertSummary(){
+            int highspeed = 0;
+            int lowfuel = 0;
+
+            for (int AlertID : AlertDB.keySet()){
+                Alert alert = AlertDB.get(AlertID);
+                if (alert.type.equals("Speed High")) highspeed++;
+                if (alert.type.equals("Fuel Low")) lowfuel--;
+            }
+
+//            System.out.println("High Speed Errors: " + );
+        }
 
         public int getAvgBatteryLvl(String fleetID){
             int avgBattery = 0;
@@ -141,6 +153,7 @@ class Client{
                 if (Speed < SPEED_LIMIT) {
                     AlertDB.put(AlertID++,new Alert("Speed High","High",this.VIN));
                 }
+//                three types of severity can be implemented the same way
                 return Speed;
             }
 
